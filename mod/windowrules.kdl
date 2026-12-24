@@ -1,0 +1,123 @@
+// DMS Window Rules - Managed by Dux Modular Shell
+// Do not edit manually - changes may be overwritten
+
+// @id=dms-window-opaque @name=DMS Window Opaque
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    opacity 1.00
+}
+
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://niri-wm.github.io/niri/Configuration:-Window-Rules
+
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+window-rule {
+    // This regular expression is intentionally made as specific as possible,
+    // since this is the default config, and we want no false positives.
+    // You can get away with just app-id="wezterm" if you want.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Example: block out two password managers from screen capture.
+// (This example rule is commented out with a "/-" in front.)
+/-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+
+    // Use this instead if you want them visible on third-party screenshot tools.
+    // block-out-from "screencast"
+}
+
+// Example: enable rounded corners for all windows.
+// (This example rule is commented out with a "/-" in front.)
+/-window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// @name=WatToolkit
+window-rule {
+    match app-id=r#"^Steam\+\+$"#
+    open-floating true
+    default-column-width { fixed 1018; }
+    default-window-height { fixed 690; }
+}
+
+
+// @id=wr_1797949686348951245 @name=语言支持
+window-rule {
+    match app-id="^gnome-language-selector$"
+    open-floating true
+    default-column-width { fixed 350; }
+    default-window-height { fixed 500; }
+}
+
+// @id=wr_1797949721135649855 @name=应用管理器
+window-rule {
+    match app-id="^ccc-app-manager$"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+// @id=wr_1797950408291794913 @name=软件更新
+window-rule {
+    match app-id="^update-manager$"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 400; }
+}
+
+// @id=wr_1797989891476874598 @name=星火应用商城
+window-rule {
+    match app-id="^spark-store$"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+// @id=wr_1797992642122535799 @name=GNOME（天气）
+window-rule {
+    match app-id="^org.gnome.Weather$"
+    open-floating true
+    default-column-width { fixed 700; }
+    default-window-height { fixed 450; }
+}
+
+// @id=wr_1797992704815234921 @name=微信
+window-rule {
+    match app-id="^wechat$"
+    open-floating true
+    default-column-width { fixed 908; }
+    default-window-height { fixed 641; }
+}
+
+// @id=wr_1797993271162216683 @name=com.tencent.wechatappex
+window-rule {
+    match app-id="^com.tencent.wechatappex$"
+    open-floating true
+    default-column-width { fixed 506; }
+    default-window-height { fixed 830; }
+}
+
+// @id=wr_1798021654411197807 @name=open-orpheus
+window-rule {
+    match app-id="^open-orpheus$"
+    open-floating true
+    default-column-width { fixed 1056; }
+    default-window-height { fixed 752; }
+}
