@@ -121,3 +121,19 @@ window-rule {
     default-column-width { fixed 1056; }
     default-window-height { fixed 752; }
 }
+
+//  @name=Amberol
+window-rule {
+    match app-id="^io.bassi.Amberol$"
+    open-floating true
+    default-column-width { fixed 360; }
+    default-window-height { fixed 660; }
+}
+
+//  @name=网络连接
+window-rule {
+    match app-id="^nm-connection-editor$"
+    open-floating true
+    default-column-width { fixed 237; }
+    default-window-height { fixed 406; }
+}
