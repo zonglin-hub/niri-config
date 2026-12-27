@@ -137,3 +137,12 @@ window-rule {
     default-column-width { fixed 237; }
     default-window-height { fixed 406; }
 }
+
+
+//  @name=Babry
+window-rule {
+    match app-id="^io.github.kregonia.Babry$"
+    open-floating true
+    default-column-width { fixed 520; }
+    default-window-height { fixed 490; }
+}
