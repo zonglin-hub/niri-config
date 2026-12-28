@@ -3,69 +3,89 @@ binds {
     // DMS 系统 / 应用启动 / 面板
     // ============================================================
 
-    Alt+Print hotkey-overlay-title="窗口截图（DMS）" { spawn "dms" "screenshot" "window"; }
-    Print hotkey-overlay-title="区域截图（DMS）" { spawn "dms" "screenshot"; }
-    Ctrl+Print hotkey-overlay-title="全屏截图（DMS）" { spawn "dms" "screenshot" "full"; }
+    // Alt+Space hotkey-overlay-title="打开 聚集搜索" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
+    Mod+Shift+XF86TouchpadToggle hotkey-overlay-title="打开 聚集搜索" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
+    Mod+Space hotkey-overlay-title="打开 软件启动器" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+
     
-    Alt+Space hotkey-overlay-title="全局搜索（DMS Spotlight Bar）" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
-    Alt+XF86Launch1 hotkey-overlay-title="窗口截图（DMS）" { spawn "dms" "screenshot" "window"; }
+    Mod+Alt+I hotkey-overlay-title="禁止休眠" { spawn "dms" "ipc" "call" "inhibit" "toggle"; }
+    Mod+Alt+L hotkey-overlay-title="锁屏" { spawn "dms" "ipc" "call" "lock" "lock"; }
 
-    Ctrl+Alt+Delete hotkey-overlay-title="系统资源监视器（DMS）" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
-    Ctrl+Alt+M hotkey-overlay-title="任务管理器（DMS）" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
+    // 模式切换
+    Mod+Alt+N hotkey-overlay-title="夜间模式" { spawn "dms" "ipc" "call" "night" "toggle"; }
     
-    Ctrl+XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="媒体音量减少 3" { spawn "dms" "ipc" "call" "mpris" "decrement" "3"; }
-    Ctrl+XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="媒体音量增加 3" { spawn "dms" "ipc" "call" "mpris" "increment" "3"; }
-    Ctrl+XF86Launch1 hotkey-overlay-title="全屏截图（DMS）" { spawn "dms" "screenshot" "full"; }
+    Mod+Alt+R hotkey-overlay-title="重命名工作区" { spawn "dms" "ipc" "call" "workspace-rename" "open"; }
 
-    Mod+A hotkey-overlay-title="控制中心（DMS）" { spawn "dms" "ipc" "call" "control-center" "toggle"; }
-    Mod+Alt+I hotkey-overlay-title="禁止休眠（DMS）" { spawn "dms" "ipc" "call" "inhibit" "toggle"; }
-    Mod+Alt+L hotkey-overlay-title="锁屏（DMS）" { spawn "dms" "ipc" "call" "lock" "lock"; }
-    Mod+Alt+N hotkey-overlay-title="夜间模式（DMS）" { spawn "dms" "ipc" "call" "night" "toggle"; }
-    Mod+Alt+R hotkey-overlay-title="重命名工作区（DMS）" { spawn "dms" "ipc" "call" "workspace-rename" "open"; }
-
-    Mod+Comma hotkey-overlay-title="打开 DMS 设置" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
-    Mod+Ctrl+N hotkey-overlay-title="通知中心（DMS）" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
-    Mod+Ctrl+S hotkey-overlay-title="暂存区：恢复窗口（DMS）" { spawn "dms" "ipc" "call" "scratchpad" "restore"; }
-
+    // ============================================================
+    // DMS 应用
+    // ============================================================
+    Mod+X hotkey-overlay-title="电源菜单" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+Y hotkey-overlay-title="浏览壁纸" { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
     Mod+D hotkey-overlay-title="打开 DMS Dash" { spawn "dms" "ipc" "call" "dash" "toggle" ""; }
     Mod+M hotkey-overlay-title="打开 DMS 媒体面板" { spawn "dms" "ipc" "call" "dash" "toggle" "media"; }
     Mod+N hotkey-overlay-title="打开 DMS 便签" { spawn "dms" "ipc" "call" "notepad" "toggle"; }
-    Mod+P hotkey-overlay-title="切换显示配置（DMS）" { spawn "dms" "ipc" "outputs" "cycleProfile"; }
-    Mod+S hotkey-overlay-title="打开 DMS 暂存区" { spawn "dms" "ipc" "call" "scratchpad" "toggle" ""; }
+    Mod+A hotkey-overlay-title="打开 控制中心" { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+    // Super+, 打开 DMS 设置
+    Mod+Comma hotkey-overlay-title="打开 DMS 设置" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
+    Mod+Ctrl+N hotkey-overlay-title="打开 通知中心" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+    Mod+Shift+N hotkey-overlay-title="打开 便签" { spawn "dms" "ipc" "call" "notepad" "toggleExpand"; }
+    Mod+Shift+C hotkey-overlay-title="打开 取色器" { spawn "dms" "ipc" "call" "color-picker" "toggle"; }
+    Ctrl+Alt+M hotkey-overlay-title="打开 系统监视器" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
+    // Ctrl+Alt+Delete hotkey-overlay-title="打开 系统监视器" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
+    
+    // Mod+Shift+/ 快捷键列表
+    Mod+Shift+Slash hotkey-overlay-title="打开 快捷键列表" { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
 
-    Mod+Shift+C hotkey-overlay-title="取色器（DMS）" { spawn "dms" "ipc" "call" "color-picker" "toggle"; }
-    Mod+Shift+N hotkey-overlay-title="便签：展开（DMS）" { spawn "dms" "ipc" "call" "notepad" "toggleExpand"; }
-    Mod+Shift+S hotkey-overlay-title="暂存区：移动窗口（DMS）" { spawn "dms" "ipc" "call" "scratchpad" "move" ""; }
-    Mod+Shift+Slash hotkey-overlay-title="显示 DMS 快捷键列表" { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
-    Mod+Shift+W hotkey-overlay-title="创建窗口规则（DMS）" { spawn "dms" "ipc" "call" "window-rules" "toggle"; }
-
-    Mod+Space hotkey-overlay-title="打开软件启动器（DMS Spotlight）" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
-    Mod+X hotkey-overlay-title="电源菜单（DMS）" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
-    Mod+Y hotkey-overlay-title="浏览壁纸（DMS）" { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
-
-
-    XF86Launch1 hotkey-overlay-title="区域截图（DMS）" { spawn "dms" "screenshot"; }
+    Mod+Shift+W hotkey-overlay-title="创建窗口 规则" { spawn "dms" "ipc" "call" "window-rules" "toggle"; }
 
     // ============================================================
-    // DMS 音频 / 媒体 / 亮度 / 触摸板
+    // DMS 屏幕截图，禁用，启用自定义 babry 截图工具
     // ============================================================
+    // Print hotkey-overlay-title="区域 截图" { spawn "dms" "screenshot"; }
+    // XF86Launch1 hotkey-overlay-title="区域 截图" { spawn "dms" "screenshot"; }
+    // Alt+Print hotkey-overlay-title="窗口 截图" { spawn "dms" "screenshot" "window"; }
+    // Alt+XF86Launch1 hotkey-overlay-title="窗口 截图" { spawn "dms" "screenshot" "window"; }
+    // Ctrl+Print hotkey-overlay-title="全屏 截图" { spawn "dms" "screenshot" "full"; }
+    // Ctrl+XF86Launch1 hotkey-overlay-title="全屏 截图" { spawn "dms" "screenshot" "full"; }
 
-    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="减少音量 3%" { spawn "dms" "ipc" "call" "audio" "decrement" "3"; }
-    XF86AudioMicMute allow-when-locked=true hotkey-overlay-title="麦克风静音切换" { spawn "dms" "ipc" "call" "audio" "micmute"; }
-    XF86AudioMute allow-when-locked=true hotkey-overlay-title="静音切换" { spawn "dms" "ipc" "call" "audio" "mute"; }
-    XF86AudioNext allow-when-locked=true hotkey-overlay-title="下一首" { spawn "dms" "ipc" "call" "mpris" "next"; }
-    XF86AudioPause allow-when-locked=true hotkey-overlay-title="暂停/播放" { spawn "dms" "ipc" "call" "mpris" "playPause"; }
-    XF86AudioPlay allow-when-locked=true hotkey-overlay-title="播放/暂停" { spawn "dms" "ipc" "call" "mpris" "playPause"; }
-    XF86AudioPrev allow-when-locked=true hotkey-overlay-title="上一首" { spawn "dms" "ipc" "call" "mpris" "previous"; }
-    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="增加音量 3%" { spawn "dms" "ipc" "call" "audio" "increment" "3"; }
-    XF86AudioStop allow-when-locked=true hotkey-overlay-title="停止播放" { spawn "dms" "ipc" "call" "mpris" "stop"; }
+    // ============================================================
+    // DMS 音频 / 媒体
+    // ============================================================
+    XF86AudioMute allow-when-locked=true hotkey-overlay-title="音频 静音" { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="音频 减少音量 3%" { spawn "dms" "ipc" "call" "audio" "decrement" "3"; }
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="音频 增加音量 3%" { spawn "dms" "ipc" "call" "audio" "increment" "3"; }
+    // Ctrl+XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="减少音量 3%" { spawn "dms" "ipc" "call" "mpris" "decrement" "3"; }
+    // Ctrl+XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="增加音量 3%" { spawn "dms" "ipc" "call" "mpris" "increment" "3"; }
+    // XF86AudioMicMute allow-when-locked=true hotkey-overlay-title="麦克风 静音" { spawn "dms" "ipc" "call" "audio" "micmute"; }
+    // XF86AudioPause allow-when-locked=true hotkey-overlay-title="暂停/播放" { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    // XF86AudioPlay allow-when-locked=true hotkey-overlay-title="播放/暂停" { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    // XF86AudioPrev allow-when-locked=true hotkey-overlay-title="上一首" { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    // XF86AudioNext allow-when-locked=true hotkey-overlay-title="下一首" { spawn "dms" "ipc" "call" "mpris" "next"; }
+    // XF86AudioStop allow-when-locked=true hotkey-overlay-title="停止播放" { spawn "dms" "ipc" "call" "mpris" "stop"; }
 
+    // ============================================================
+    // DMS 亮度
+    // ============================================================
     XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="降低屏幕亮度 5%" { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
     XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="提高屏幕亮度 5%" { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
 
-    XF86TouchpadOff repeat=false allow-when-locked=true hotkey-overlay-title="关闭触摸板" { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "false"; }
-    XF86TouchpadOn repeat=false allow-when-locked=true hotkey-overlay-title="开启触摸板" { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "true"; }
-    XF86TouchpadToggle repeat=false allow-when-locked=true hotkey-overlay-title="切换触摸板" { spawn "niri" "msg" "action" "toggle-touchpad"; }
+    // ============================================================
+    // DMS 触摸板
+    // ============================================================
+    // XF86TouchpadOff repeat=false allow-when-locked=true hotkey-overlay-title="关闭 触摸板" { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "false"; }
+    // XF86TouchpadOn repeat=false allow-when-locked=true hotkey-overlay-title="开启 触摸板" { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "true"; }
+    // XF86TouchpadToggle repeat=false allow-when-locked=true hotkey-overlay-title="切换 触摸板" { spawn "niri" "msg" "action" "toggle-touchpad"; }
+
+    // ============================================================
+    // DMS 暂存区
+    // ============================================================
+    // Mod+Shift+S hotkey-overlay-title="移入 暂存区" { spawn "dms" "ipc" "call" "scratchpad" "move" ""; }
+    // Mod+Ctrl+S hotkey-overlay-title="窗口 暂存区" { spawn "dms" "ipc" "call" "scratchpad" "restore"; }
+    // Mod+S hotkey-overlay-title="进入 暂存区" { spawn "dms" "ipc" "call" "scratchpad" "toggle" ""; }
+
+    // 此命令不生效的，或未知触发逻辑
+    // Mod+P hotkey-overlay-title="切换显示配置" { spawn "dms" "ipc" "outputs" "cycleProfile"; }
+
 
     // ============================================================
     // 启动程序 / 概览 / 工作区切换
@@ -224,7 +244,8 @@ binds {
     // 系统
     // ============================================================
 
-    Mod+Escape allow-inhibiting=false hotkey-overlay-title="切换键盘快捷键抑制" { toggle-keyboard-shortcuts-inhibit; }
-    Mod+Shift+E hotkey-overlay-title="退出 niri" { quit; }
-    Mod+Shift+P hotkey-overlay-title="关闭显示器" { power-off-monitors; }
+    // 此命令不生效的，或未知触发逻辑，Mod+Esc（返回键），禁用 键盘 快捷键，
+    // Mod+Escape allow-inhibiting=false hotkey-overlay-title="切换键盘快捷键抑制" { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+E hotkey-overlay-title="退出 niri 会话" { quit; }
+    // Mod+Shift+P hotkey-overlay-title="关闭显示器" { power-off-monitors; }
 }
