@@ -5,32 +5,37 @@ binds {
     // ============================================================
     // Alt+Space hotkey-overlay-title="打开 聚集搜索" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
     Mod+Shift+XF86TouchpadToggle hotkey-overlay-title="打开 聚集搜索" { spawn "dms" "ipc" "call" "spotlight-bar" "toggle"; }
-    Mod+Space hotkey-overlay-title="打开 软件启动器" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    // Mod+Space hotkey-overlay-title="打开 软件启动器" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
 
     
-    Mod+Alt+I hotkey-overlay-title="禁止休眠" { spawn "dms" "ipc" "call" "inhibit" "toggle"; }
-    Mod+Alt+L hotkey-overlay-title="锁屏" { spawn "dms" "ipc" "call" "lock" "lock"; }
+    // Mod+Alt+I hotkey-overlay-title="禁止休眠" { spawn "dms" "ipc" "call" "inhibit" "toggle"; }
+    
+    // 采用 Windows 按 Win + L，即可立即锁屏，Mod 等同 Win
+    Alt+L hotkey-overlay-title="锁屏" { spawn "dms" "ipc" "call" "lock" "lock"; }
+    Mod+X hotkey-overlay-title="电源菜单" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
 
     // 模式切换
-    Mod+Alt+N hotkey-overlay-title="夜间模式" { spawn "dms" "ipc" "call" "night" "toggle"; }
+    // Mod+Alt+N hotkey-overlay-title="夜间模式" { spawn "dms" "ipc" "call" "night" "toggle"; }
     
-    Mod+Alt+R hotkey-overlay-title="重命名工作区" { spawn "dms" "ipc" "call" "workspace-rename" "open"; }
+    // Mod+Alt+R hotkey-overlay-title="重命名工作区" { spawn "dms" "ipc" "call" "workspace-rename" "open"; }
 
     // ============================================================
     // DMS 应用
     // ============================================================
-    Mod+X hotkey-overlay-title="电源菜单" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+Y hotkey-overlay-title="浏览壁纸" { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
-    Mod+D hotkey-overlay-title="打开 DMS Dash" { spawn "dms" "ipc" "call" "dash" "toggle" ""; }
-    Mod+M hotkey-overlay-title="打开 DMS 媒体面板" { spawn "dms" "ipc" "call" "dash" "toggle" "media"; }
+    
+    // Mod+D，Bash/媒体面板 界面一致，禁用+M
+    // Mod+D hotkey-overlay-title="打开 DMS Dash" { spawn "dms" "ipc" "call" "dash" "toggle" ""; }
+    // Mod+M hotkey-overlay-title="打开 DMS 媒体面板" { spawn "dms" "ipc" "call" "dash" "toggle" "media"; }
+    
     Mod+N hotkey-overlay-title="打开 DMS 便签" { spawn "dms" "ipc" "call" "notepad" "toggle"; }
     Mod+A hotkey-overlay-title="打开 控制中心" { spawn "dms" "ipc" "call" "control-center" "toggle"; }
     // Super+, 打开 DMS 设置
-    Mod+Comma hotkey-overlay-title="打开 DMS 设置" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
-    Mod+Ctrl+N hotkey-overlay-title="打开 通知中心" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
-    Mod+Shift+N hotkey-overlay-title="打开 便签" { spawn "dms" "ipc" "call" "notepad" "toggleExpand"; }
-    Mod+Shift+C hotkey-overlay-title="打开 取色器" { spawn "dms" "ipc" "call" "color-picker" "toggle"; }
-    Ctrl+Alt+M hotkey-overlay-title="打开 系统监视器" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
+    // Mod+Comma hotkey-overlay-title="打开 DMS 设置" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
+    // Mod+Ctrl+N hotkey-overlay-title="打开 通知中心" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+    // Mod+Shift+N hotkey-overlay-title="打开 便签" { spawn "dms" "ipc" "call" "notepad" "toggleExpand"; }
+    // Mod+Shift+C hotkey-overlay-title="打开 取色器" { spawn "dms" "ipc" "call" "color-picker" "toggle"; }
+    // Ctrl+Alt+M hotkey-overlay-title="打开 系统监视器" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
     // Ctrl+Alt+Delete hotkey-overlay-title="打开 系统监视器" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
     
     // Mod+Shift+/ 快捷键列表
@@ -38,7 +43,7 @@ binds {
     // 使用 niri 快捷键列表
     // Mod+Shift+Slash hotkey-overlay-title="打开 快捷键列表" { show-hotkey-overlay; }
 
-    Mod+Shift+W hotkey-overlay-title="创建窗口 规则" { spawn "dms" "ipc" "call" "window-rules" "toggle"; }
+    // Mod+Shift+W hotkey-overlay-title="创建窗口 规则" { spawn "dms" "ipc" "call" "window-rules" "toggle"; }
 
     // ============================================================
     // DMS 屏幕截图，禁用，启用自定义 babry 截图工具
@@ -102,7 +107,16 @@ binds {
     Alt+Z hotkey-overlay-title="启动 babry 截图工具" { spawn "babry"; }
 
     Mod+O repeat=false hotkey-overlay-title="切换概览" { toggle-overview; }
+    Mod+Tab repeat=false hotkey-overlay-title="切换概览" { toggle-overview; }
+    // 上下两个相邻工作区相互切换
+    Alt+Tab repeat=false hotkey-overlay-title="相邻工作区切换" { focus-workspace-previous; }
 
+
+    // ============================================================
+    // 工作区
+    // ============================================================
+
+    // 切换工作区（1~9）
     Mod+1 hotkey-overlay-title="聚焦工作区 1" { focus-workspace 1; }
     Mod+2 hotkey-overlay-title="聚焦工作区 2" { focus-workspace 2; }
     Mod+3 hotkey-overlay-title="聚焦工作区 3" { focus-workspace 3; }
@@ -113,6 +127,29 @@ binds {
     Mod+8 hotkey-overlay-title="聚焦工作区 8" { focus-workspace 8; }
     Mod+9 hotkey-overlay-title="聚焦工作区 9" { focus-workspace 9; }
 
+    // 工作区向下滚动（niri只存在上下两个方向）
+    Mod+U hotkey-overlay-title="聚焦下方工作区" { focus-workspace-down; }
+    Mod+Page_Down hotkey-overlay-title="聚焦下方工作区" { focus-workspace-down; }
+    Mod+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="聚焦下方工作区" { focus-workspace-down; }
+
+    // 工作区向上滚动（niri只存在上下两个方向）
+    Mod+I hotkey-overlay-title="聚焦上方工作区" { focus-workspace-up; }
+    Mod+Page_Up hotkey-overlay-title="聚焦上方工作区" { focus-workspace-up; }
+    Mod+WheelScrollUp cooldown-ms=150 hotkey-overlay-title="聚焦上方工作区" { focus-workspace-up; }
+
+    // 工作区，向下移动（只改变工作区位置）
+    Mod+Shift+Page_Down hotkey-overlay-title="向下移动工作区" { move-workspace-down; }
+    Mod+Shift+U hotkey-overlay-title="向下移动工作区" { move-workspace-down; }
+    
+    // 工作区，向上移动（只改变工作区位置）
+    Mod+Shift+Page_Up hotkey-overlay-title="向上移动工作区" { move-workspace-up; }
+    Mod+Shift+I hotkey-overlay-title="向上移动工作区" { move-workspace-up; }
+
+    // ============================================================
+    // 窗口：移动
+    // ============================================================
+
+    // 窗口，移动至指定工作区（1~9）
     Mod+Shift+1 hotkey-overlay-title="将列移动到工作区 1" { move-column-to-workspace 1; }
     Mod+Shift+2 hotkey-overlay-title="将列移动到工作区 2" { move-column-to-workspace 2; }
     Mod+Shift+3 hotkey-overlay-title="将列移动到工作区 3" { move-column-to-workspace 3; }
@@ -123,92 +160,79 @@ binds {
     Mod+Shift+8 hotkey-overlay-title="将列移动到工作区 8" { move-column-to-workspace 8; }
     Mod+Shift+9 hotkey-overlay-title="将列移动到工作区 9" { move-column-to-workspace 9; }
 
-    // Mod+Tab repeat=false hotkey-overlay-title="聚焦上一个工作区" { focus-workspace-previous; }
-    Mod+Page_Down hotkey-overlay-title="聚焦下方工作区" { focus-workspace-down; }
-    Mod+Page_Up hotkey-overlay-title="聚焦上方工作区" { focus-workspace-up; }
-    Mod+U hotkey-overlay-title="聚焦下方工作区" { focus-workspace-down; }
-    Mod+I hotkey-overlay-title="聚焦上方工作区" { focus-workspace-up; }
-
+    // 将窗口移动到下方工作区
     Mod+Ctrl+Page_Down hotkey-overlay-title="将列移动到下方工作区" { move-column-to-workspace-down; }
-    Mod+Ctrl+Page_Up hotkey-overlay-title="将列移动到上方工作区" { move-column-to-workspace-up; }
     Mod+Ctrl+Down hotkey-overlay-title="将列移动到下方工作区" { move-column-to-workspace-down; }
-    Mod+Ctrl+Up hotkey-overlay-title="将列移动到上方工作区" { move-column-to-workspace-up; }
     Mod+Ctrl+U hotkey-overlay-title="将列移动到下方工作区" { move-column-to-workspace-down; }
-    Mod+Ctrl+I hotkey-overlay-title="将列移动到上方工作区" { move-column-to-workspace-up; }
-
-    Mod+Shift+Page_Down hotkey-overlay-title="向下移动工作区" { move-workspace-down; }
-    Mod+Shift+Page_Up hotkey-overlay-title="向上移动工作区" { move-workspace-up; }
-    Mod+Shift+U hotkey-overlay-title="向下移动工作区" { move-workspace-down; }
-    Mod+Shift+I hotkey-overlay-title="向上移动工作区" { move-workspace-up; }
-
-    Mod+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="聚焦下方工作区" { focus-workspace-down; }
-    Mod+WheelScrollUp cooldown-ms=150 hotkey-overlay-title="聚焦上方工作区" { focus-workspace-up; }
     Mod+Ctrl+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="将列移动到下方工作区" { move-column-to-workspace-down; }
+
+    // 将列移动到上方工作区
+    Mod+Ctrl+Page_Up hotkey-overlay-title="将列移动到上方工作区" { move-column-to-workspace-up; }
+    Mod+Ctrl+Up hotkey-overlay-title="将列移动到上方工作区" { move-column-to-workspace-up; }
+    Mod+Ctrl+I hotkey-overlay-title="将列移动到上方工作区" { move-column-to-workspace-up; }
     Mod+Ctrl+WheelScrollUp cooldown-ms=150 hotkey-overlay-title="将列移动到上方工作区" { move-column-to-workspace-up; }
 
-    Mod+WheelScrollRight hotkey-overlay-title="聚焦右列" { focus-column-right; }
-    Mod+WheelScrollLeft hotkey-overlay-title="聚焦左列" { focus-column-left; }
-    Mod+Ctrl+WheelScrollRight hotkey-overlay-title="将列向右移动" { move-column-right; }
-    Mod+Ctrl+WheelScrollLeft hotkey-overlay-title="将列向左移动" { move-column-left; }
+    // 列移动，向右移动
+    Mod+Ctrl+L hotkey-overlay-title="将列向右移动" { move-column-right; }
 
-    Mod+Shift+WheelScrollDown hotkey-overlay-title="聚焦右列" { focus-column-right; }
-    Mod+Shift+WheelScrollUp hotkey-overlay-title="聚焦左列" { focus-column-left; }
-    Mod+Ctrl+Shift+WheelScrollDown hotkey-overlay-title="将列向右移动" { move-column-right; }
-    Mod+Ctrl+Shift+WheelScrollUp hotkey-overlay-title="将列向左移动" { move-column-left; }
+    // 列移动，向左移动
+    Mod+Ctrl+H hotkey-overlay-title="将列向左移动" { move-column-left; } 
 
-    // ============================================================
-    // 窗口/列聚焦与移动
-    // 注意：Mod+Ctrl+Down / Mod+Ctrl+Up 已在上面工作区段定义，这里不再重复
-    // ============================================================
-
-    Mod+Left hotkey-overlay-title="聚焦左列" { focus-column-left; }
-    Mod+Down hotkey-overlay-title="聚焦下方窗口" { focus-window-down; }
-    Mod+Up hotkey-overlay-title="聚焦上方窗口" { focus-window-up; }
-    Mod+Right hotkey-overlay-title="聚焦右列" { focus-column-right; }
-    // ---
-    Mod+H hotkey-overlay-title="聚焦左列" { focus-column-left; }
-    Mod+J hotkey-overlay-title="聚焦下方窗口" { focus-window-down; }
-    Mod+K hotkey-overlay-title="聚焦上方窗口" { focus-window-up; }
-    Mod+L hotkey-overlay-title="聚焦右列" { focus-column-right; }
-
-    Mod+Ctrl+Left hotkey-overlay-title="聚焦左侧显示器" { focus-monitor-left; }
-    Mod+Ctrl+Right hotkey-overlay-title="聚焦右侧显示器" { focus-monitor-right; }
-    Mod+Ctrl+H hotkey-overlay-title="聚焦左侧显示器" { focus-monitor-left; }
-    Mod+Ctrl+J hotkey-overlay-title="聚焦下方显示器" { focus-monitor-down; }
-    Mod+Ctrl+K hotkey-overlay-title="聚焦上方显示器" { focus-monitor-up; }
-    Mod+Ctrl+L hotkey-overlay-title="聚焦右侧显示器" { focus-monitor-right; }
-
-    Mod+Home hotkey-overlay-title="聚焦第一列" { focus-column-first; }
-    Mod+End hotkey-overlay-title="聚焦最后一列" { focus-column-last; }
+    // 当前工作区，列 移动，首末切换
     Mod+Ctrl+Home hotkey-overlay-title="将列移动到最前" { move-column-to-first; }
     Mod+Ctrl+End hotkey-overlay-title="将列移动到最后" { move-column-to-last; }
 
-    Mod+Shift+Left hotkey-overlay-title="将列向左移动" { move-column-left; }
-    Mod+Shift+Down hotkey-overlay-title="向下移动窗口" { move-window-down; }
-    Mod+Shift+Up hotkey-overlay-title="聚焦上方显示器" { focus-monitor-up; }
-    Mod+Shift+Right hotkey-overlay-title="聚焦右侧显示器" { focus-monitor-right; }
-    Mod+Shift+H hotkey-overlay-title="将列向左移动" { move-column-left; }
+    // 当前工作区，窗口 列上下移动
     Mod+Shift+J hotkey-overlay-title="向下移动窗口" { move-window-down; }
     Mod+Shift+K hotkey-overlay-title="向上移动窗口" { move-window-up; }
-    Mod+Shift+L hotkey-overlay-title="聚焦右侧显示器" { focus-monitor-right; }
 
-    Mod+Shift+Ctrl+Left hotkey-overlay-title="将列移动到左侧显示器" { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+Down hotkey-overlay-title="将列移动到下方显示器" { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+Up hotkey-overlay-title="将列移动到上方显示器" { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+Right hotkey-overlay-title="将列移动到右侧显示器" { move-column-to-monitor-right; }
-    Mod+Shift+Ctrl+H hotkey-overlay-title="将列移动到左侧显示器" { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+J hotkey-overlay-title="将列移动到下方显示器" { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+K hotkey-overlay-title="将列移动到上方显示器" { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+L hotkey-overlay-title="将列移动到右侧显示器" { move-column-to-monitor-right; }
+    // ============================================================
+    // 窗口：聚焦
+    // ============================================================
 
-    Mod+Shift+Alt+Left hotkey-overlay-title="将工作区移动到左侧显示器" { move-workspace-to-monitor-left; }
-    Mod+Shift+Alt+Down hotkey-overlay-title="将工作区移动到下方显示器" { move-workspace-to-monitor-down; }
-    Mod+Shift+Alt+Up hotkey-overlay-title="将工作区移动到上方显示器" { move-workspace-to-monitor-up; }
-    Mod+Shift+Alt+Right hotkey-overlay-title="将工作区移动到右侧显示器" { move-workspace-to-monitor-right; }
-    Mod+Shift+Alt+H hotkey-overlay-title="将工作区移动到左侧显示器" { move-workspace-to-monitor-left; }
-    Mod+Shift+Alt+J hotkey-overlay-title="将工作区移动到下方显示器" { move-workspace-to-monitor-down; }
-    Mod+Shift+Alt+K hotkey-overlay-title="将工作区移动到上方显示器" { move-workspace-to-monitor-up; }
-    Mod+Shift+Alt+L hotkey-overlay-title="将工作区移动到右侧显示器" { move-workspace-to-monitor-right; }
+    // 当前工作区，窗口 聚焦左列
+    Mod+H hotkey-overlay-title="聚焦左列" { focus-column-left; }
+    Mod+Left hotkey-overlay-title="聚焦左列" { focus-column-left; }
+    Mod+WheelScrollLeft hotkey-overlay-title="聚焦左列" { focus-column-left; }
+    Mod+Shift+WheelScrollUp hotkey-overlay-title="聚焦左列" { focus-column-left; }
+    
+    // 当前工作区，窗口 聚焦下方
+    Mod+J hotkey-overlay-title="聚焦下方窗口" { focus-window-down; }
+    Mod+Down hotkey-overlay-title="聚焦下方窗口" { focus-window-down; }
+    
+    // 当前工作区，窗口 聚焦上方
+    Mod+Up hotkey-overlay-title="聚焦上方窗口" { focus-window-up; }
+    Mod+K hotkey-overlay-title="聚焦上方窗口" { focus-window-up; }
+
+    // 当前工作区，窗口 聚焦首末切换
+    Mod+Home hotkey-overlay-title="聚焦首列" { focus-column-first; }
+    Mod+End hotkey-overlay-title="聚焦末列" { focus-column-last; }
+
+    // 当前工作区，窗口 聚焦右列
+    Mod+Right hotkey-overlay-title="聚焦右列" { focus-column-right; }
+    Mod+WheelScrollRight hotkey-overlay-title="聚焦右列" { focus-column-right; }
+    Mod+Shift+WheelScrollDown hotkey-overlay-title="聚焦右列" { focus-column-right; }
+    Mod+L hotkey-overlay-title="聚焦右列" { focus-column-right; }
+
+    // ============================================================
+    // 窗口：聚焦 显示器
+    // ============================================================
+
+    // 启用冲突，待启用需更换快捷键
+    // Mod+Shift+Left hotkey-overlay-title="聚焦左侧显示器" { focus-monitor-left; }
+    // Mod+Shift+Right hotkey-overlay-title="聚焦右侧显示器" { focus-monitor-right; }
+    // Mod+Shift+down hotkey-overlay-title="聚焦下方显示器" { focus-monitor-down; }
+    // Mod+Shift+up hotkey-overlay-title="聚焦上方显示器" { focus-monitor-up; }
+
+    // Mod+Shift+Ctrl+H hotkey-overlay-title="将列移动到左侧显示器" { move-column-to-monitor-left; }
+    // Mod+Shift+Ctrl+J hotkey-overlay-title="将列移动到下方显示器" { move-column-to-monitor-down; }
+    // Mod+Shift+Ctrl+K hotkey-overlay-title="将列移动到上方显示器" { move-column-to-monitor-up; }
+    // Mod+Shift+Ctrl+L hotkey-overlay-title="将列移动到右侧显示器" { move-column-to-monitor-right; }
+
+    // Mod+Shift+Alt+H hotkey-overlay-title="将工作区移动到左侧显示器" { move-workspace-to-monitor-left; }
+    // Mod+Shift+Alt+J hotkey-overlay-title="将工作区移动到下方显示器" { move-workspace-to-monitor-down; }
+    // Mod+Shift+Alt+K hotkey-overlay-title="将工作区移动到上方显示器" { move-workspace-to-monitor-up; }
+    // Mod+Shift+Alt+L hotkey-overlay-title="将工作区移动到右侧显示器" { move-workspace-to-monitor-right; }
 
     // ============================================================
     // 列/窗口操作
@@ -216,31 +240,33 @@ binds {
 
     Mod+Q repeat=false hotkey-overlay-title="关闭当前窗口" { close-window; }
     // Alt+F4 repeat=false hotkey-overlay-title="关闭当前窗口" { close-window; }
-
-    Mod+BracketLeft hotkey-overlay-title="向左吞并/弹出窗口" { consume-or-expel-window-left; }
-    Mod+BracketRight hotkey-overlay-title="向右吞并/弹出窗口" { consume-or-expel-window-right; }
-    Mod+Period hotkey-overlay-title="将底部窗口弹出到右侧" { expel-window-from-column; }
-
+    Mod+F hotkey-overlay-title="窗口 宽最大化" { maximize-column; }
+    // 不喜欢窗口全屏，禁用
+    // Mod+Shift+F hotkey-overlay-title="窗口全屏" { fullscreen-window; }
     Mod+R hotkey-overlay-title="切换预设列宽" { switch-preset-column-width; }
-    Mod+Shift+R hotkey-overlay-title="切换预设窗口高度" { switch-preset-window-height; }
-    Mod+Ctrl+Shift+R hotkey-overlay-title="切换预设窗口高度" { switch-preset-window-height; }
-    Mod+Ctrl+R hotkey-overlay-title="重置窗口高度" { reset-window-height; }
-
-    Mod+F hotkey-overlay-title="最大化（全宽）列" { maximize-column; }
-    Mod+Shift+F hotkey-overlay-title="窗口全屏" { fullscreen-window; }
-    Mod+Ctrl+F hotkey-overlay-title="扩展列到可用宽度" { expand-column-to-available-width; }
-    
-    Mod+Ctrl+C hotkey-overlay-title="居中所有可见列" { center-visible-columns; }
-
     Mod+C hotkey-overlay-title="窗口 居中列" { center-column; }
     
+    Mod+V hotkey-overlay-title="切换 浮动/平铺" { toggle-window-floating; }
+    Mod+Shift+V hotkey-overlay-title="浮动/平铺 之间 切换焦点" { switch-focus-between-floating-and-tiling; }
+    // Mod+[
+    Mod+BracketLeft hotkey-overlay-title="向左吞并/弹出窗口" { consume-or-expel-window-left; }
+    // Mod+]
+    Mod+BracketRight hotkey-overlay-title="向右吞并/弹出窗口" { consume-or-expel-window-right; }
+    
+    // Mod+Period hotkey-overlay-title="将底部窗口弹出到右侧" { expel-window-from-column; }
+    // Mod+Shift+R hotkey-overlay-title="切换预设窗口高度" { switch-preset-window-height; }
+    // Mod+Ctrl+Shift+R hotkey-overlay-title="切换预设窗口高度" { switch-preset-window-height; }
+    // Mod+Ctrl+R hotkey-overlay-title="重置窗口高度" { reset-window-height; }
+    // Mod+Ctrl+F hotkey-overlay-title="扩展列到可用宽度" { expand-column-to-available-width; }
+    // Mod+Ctrl+C hotkey-overlay-title="居中所有可见列" { center-visible-columns; }
+    
+    // 窗口微调
     Mod+Minus hotkey-overlay-title="窗口 列宽减少 10%" { set-column-width "-10%"; }
     Mod+Equal hotkey-overlay-title="窗口 列宽增加 10%" { set-column-width "+10%"; }
     Mod+Shift+Minus hotkey-overlay-title="窗口 高度减少 10%" { set-window-height "-10%"; }
     Mod+Shift+Equal hotkey-overlay-title="窗口 高度增加 10%" { set-window-height "+10%"; }
 
-    Mod+V hotkey-overlay-title="切换 浮动/平铺" { toggle-window-floating; }
-    Mod+Shift+V hotkey-overlay-title="切换焦点 浮动/平铺" { switch-focus-between-floating-and-tiling; }
+
     // Mod+W hotkey-overlay-title="切换列标签页显示" { toggle-column-tabbed-display; }
 
     // ============================================================
